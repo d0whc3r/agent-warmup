@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.1.0](https://github.com/d0whc3r/agent-warmup/compare/v2.0.0...v2.1.0) (2026-12-20)
+
+
+### Features
+
+* **tui:** guide setup and review enabled agents before warmups ([57ca685](https://github.com/d0whc3r/agent-warmup/commit/57ca685c9f034fdc9ee90f26b26bbed9ab069b40))
+
+
+### Bug Fixes
+
+* **deps:** update module charm.land/bubbletea/v2 to v2.4.1 ([#33](https://github.com/d0whc3r/agent-warmup/issues/33)) ([c1491eb](https://github.com/d0whc3r/agent-warmup/commit/c1491eb125523dd37095e01bf2ea0f897f153a52))
+* **deps:** update module github.com/charmbracelet/x/ansi to v0.12.1 ([#35](https://github.com/d0whc3r/agent-warmup/issues/35)) ([6c4ffb2](https://github.com/d0whc3r/agent-warmup/commit/6c4ffb28d6db2b0569f644b8b6f3ed7c7455574e))
+
 ## [2.0.0](https://github.com/d0whc3r/agent-warmup/compare/v1.3.0...v2.0.0) (2026-11-27)
 
 
