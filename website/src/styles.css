@@ -1,0 +1,38 @@
+/* Hallmark · theme: custom · idea: "Trace a warmup to its reset" · vibe: "a legible paper railway timetable" · light/grotesk-heavy/warm · ink and orange route on paper · Archivo and IBM Plex Mono */
+/* Critique: the simulator needs both time labels so the route remains clear without color. */
+@import '@fontsource-variable/archivo';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+
+:root {
+  --paper: #f7f5eb;
+  --ink: #172625;
+  --accent: #ff601c;
+  --rust: #a4350c;
+  --rule: #a6aca2;
+  --muted: #505d58;
+  --track: #d3d5ca;
+  --font: 'Archivo Variable', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --sl-font: var(--font);
+  --sl-font-mono: var(--mono);
+  --sl-color-accent-low: #512812;
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: #ffbf92;
+}
+:root[data-theme='light'] {
+  --sl-color-bg: var(--paper);
+  --sl-color-bg-nav: var(--paper);
+  --sl-color-bg-sidebar: var(--paper);
+  --sl-color-white: var(--ink);
+  --sl-color-text: var(--ink);
+  --sl-color-accent-low: #ffe2cc;
+  --sl-color-accent: var(--rust);
+  --sl-color-accent-high: var(--rust);
+}
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+h1,h2,h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+a { text-underline-offset: .2em; }
+::selection { color: var(--ink); background: var(--accent); }
+.site-title { color: var(--sl-color-white); font-weight: 800; letter-spacing: -.03em; }
+.sl-markdown-content table { font-variant-numeric: tabular-nums; font-size: .95rem; }
+html, body { overflow-x: clip; }

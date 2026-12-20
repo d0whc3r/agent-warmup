@@ -7,3 +7,8 @@ coverage.out
 
 .DS_Store
 .env
+
+# Astro documentation
+website/node_modules/
+website/.astro/
+website/src/content/docs/

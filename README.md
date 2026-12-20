@@ -1,175 +1,49 @@
-# agent-warmup
+# <img src="website/public/icon.svg" width="48" height="48" alt=""> agent-warmup
 
-[![CI](https://github.com/d0whc3r/agent-warmup/actions/workflows/ci.yml/badge.svg)](https://github.com/d0whc3r/agent-warmup/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/d0whc3r/agent-warmup)](https://github.com/d0whc3r/agent-warmup/releases/latest)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+Schedule a small request to your coding agent before you start work. On a fixed five-hour plan, a successful warmup at 08:00 can put the next reset at 13:00. On rolling plans, a warmup checks availability.
 
-agent-warmup starts the usage window of your AI coding subscriptions before you start to work. A warmup is one very small model request. On a plan with a fixed five-hour window, it moves the next reset to a useful time. On a plan with a rolling window, it is a scheduled availability check.
-
-It supports Claude Code, OpenAI Codex, Z.AI, Kimi, OpenCode Go, MiniMax, and Antigravity CLI (`agy`). See [supported providers](docs/providers.md).
-
-Every warmup uses real quota. Enable only the plans whose reset time you want to control.
-
-## Contents
-
-- [Install](#install)
-- [Quick start](#quick-start)
-- [The terminal UI](#the-terminal-ui)
-- [Options](#options)
-- [Commands](#commands)
-- [Upgrade and uninstall](#upgrade-and-uninstall)
-- [Docs](#docs)
+**Each warmup uses real quota.** Only Claude Code starts enabled. You can also use Codex, Z.AI, Kimi, OpenCode Go, MiniMax and Antigravity. [Check your provider](docs/providers.md).
 
 ## Install
 
-```bash
+You need macOS or Linux and a supported CLI that you’ve signed in to. Claude Code also needs `tmux`.
+
+```sh
 curl -fsSL https://raw.githubusercontent.com/d0whc3r/agent-warmup/main/install.sh | bash
+agent-warmup
 ```
 
-The script installs one static binary at `~/.local/bin/agent-warmup` for macOS or Linux on amd64 or arm64. It makes sure that the sha256 checksum of the download is correct.
+[Installation options and verification](docs/install.md) • [Website and searchable docs](https://d0whc3r.github.io/agent-warmup/)
 
-- Set `INSTALL_DIR` to install somewhere else.
-- Set `VERSION=v1.2.3` to install a specific release. The default is the latest release.
+## Set your schedule
 
-The script also removes what an older TypeScript install left behind: the old launchd job, the old cron block, and their tmux sessions. When an old global install of `agent-warmup` comes earlier on your `PATH`, the script prints the command that removes it.
+1. Select an agent with the arrow keys. Press **Space** to turn it on or off.
+2. Press **d** to find its CLI. Press **Enter** to edit work hours and **Esc** to return.
+3. Press **a** to apply the schedule. Use **t** to see the timeline.
 
-Requirements:
+Run `agent-warmup status` to check the schedule or `agent-warmup stop` to stop it. To try a warmup now, press **r** in the interface and review the agents before confirming.
 
-- macOS or Linux.
-- The CLI of each provider you enable, installed and logged in.
-- `tmux` for Claude Code.
+![Example data showing Claude and Codex enabled, with session usage, estimated resets and the next check](docs/screens/overview.png)
 
-If macOS blocks the first launch, allow it in System Settings > Privacy & Security > Open Anyway.
+<details>
+<summary>Explore the editor, timeline and run confirmation with sample data</summary>
 
-Each release carries a signed build provenance attestation for the binaries and `checksums.txt`. To check that a binary comes from this repository's release workflow, run [`gh attestation verify`](https://cli.github.com/manual/gh_attestation_verify):
+**Enter** opens settings for the selected agent.
 
-```bash
-gh attestation verify ~/.local/bin/agent-warmup --repo d0whc3r/agent-warmup
-```
+![Claude settings with work hours selected, Haiku as the model and a 90% weekly stop](docs/screens/editor.png)
 
-## Quick start
+**t** switches to the 24-hour timeline.
 
-```bash
-# 1. Find the installed agent CLIs and save the paths that work.
-agent-warmup detect --apply
+![Claude and Codex timelines showing work hours, active windows and predicted windows](docs/screens/timeline.png)
 
-# 2. Enable the subscriptions you use. Only Claude starts enabled.
-agent-warmup provider codex enable
+**r** lists all agents that will receive a request. Press **Esc** to cancel.
 
-# 3. Run one warmup by hand.
-agent-warmup run
+![Confirmation listing Claude and Codex, with Enter to run both or Esc to cancel](docs/screens/review.png)
 
-# 4. Install the scheduler.
-agent-warmup start
-```
+</details>
 
-## The terminal UI
+## Help
 
-Run `agent-warmup` without arguments. The overview lists every agent, its enabled state, work hours and session usage. The header shows whether the scheduler is running and when the UI last read its status. Press `u` to refresh.
+[Terminal shortcuts](docs/terminal.md) • [Commands](docs/commands.md) • [Configuration](docs/configuration.md) • [Scheduling](docs/scheduling.md) • [Troubleshooting](docs/troubleshooting.md)
 
-1. Choose an agent with `↑` or `↓`. Press `space` to enable or disable it. Only Claude starts enabled.
-2. Press `d` to find the selected agent’s CLI. Press `enter` to edit its model, hours, weekly limit or binary path. Return with `esc`.
-3. Review the enabled agents. Edits save immediately. An invalid edit leaves the file unchanged. Press `a` to install or update the schedule. Scheduled warmups use real quota.
-4. For a manual warmup, press `r` or type `/run`. Review **all enabled agents** and press `enter` to send requests or `esc` to cancel. The non-interactive CLI command `agent-warmup run` still runs immediately.
-
-Press `t` to switch between the overview and the 24-hour timeline. Each lane shows work hours, current and predicted windows, and the next check. `▼` marks the current time and `▽` marks the hour cursor. Use `[` and `]` to set the start and end of work hours.
-
-The selected agent’s details and recent activity appear below the list. At 120 columns or wider, the editor opens alongside it. Press `/` for commands such as `hours claude 8-18`. Use `tab` to complete a command, agent or value.
-
-### Key bar
-
-The two lines at the bottom are the key bar. Each key shows in a box, followed by what it does. The key bar changes with what is open: the overview, timeline, run confirmation, edit panel, the command line, a typed value, the log, or the help. `?` shows every key.
-
-| Key | Action |
-| --- | --- |
-| `↑`/`↓` or `k`/`j` | Select the previous or next agent |
-| `t` | Switch between the overview and timeline |
-| `←`/`→` or `h`/`l` | Move the hour cursor |
-| `space` | Turn the agent on or off |
-| `m` | Use the next suggested model |
-| `[` / `]` | Start the work hours at the cursor / end them after the cursor |
-| `w` | Type the weekly stop percent |
-| `enter` | Open the edit panel |
-| `d` | Detect the agent's binary |
-| `r` | Review a warmup for all enabled agents |
-| `a` | Apply the schedule (install the scheduler) |
-| `x` | Stop the scheduler |
-| `v` | View warmup.log |
-| `u` | Refresh the status |
-| `/` | Open the command line |
-| `?` | Show all keys and commands |
-| `esc` | Close the panel, the help, the log, or the command line |
-| `q`, `ctrl+c` | Quit |
-
-In the edit panel, `↑`/`↓` select a field, `←`/`→` change it, and `enter` types a new value.
-
-### Mouse
-
-The mouse does the same things as the keys. Every action still has a key.
-
-- Click an agent in either view to select it.
-- Click a lane's hour strip to move the hour cursor to that hour.
-- Drag across the hour strip to set the work hours: they start at the hour where you press and end after the hour where you release.
-- Use the wheel to move through the lanes, or to scroll the log.
-- Click a key in the key bar to press it.
-- Click a field of the edit panel to select it.
-
-You can turn every agent off. The scheduled tick then does nothing.
-
-The UI fits an 80x24 terminal and does not use color alone to show state: each state has a symbol, and the legend explains them. It respects `NO_COLOR`. Without a terminal, `agent-warmup` prints the status instead.
-
-## Options
-
-Each agent has these options in `config.toml`. Nothing else is configurable. See [configuration](docs/configuration.md) for the file format.
-
-| Option | Why it exists |
-| --- | --- |
-| `enabled` | Each warmup spends real quota, so only the agents that are on get warmups. |
-| `model` | Each warmup spends quota of this model, so pick the cheapest model that starts the window. |
-| `work_start`, `work_end` | The window is ready when your workday starts: agent-warmup warms only inside these hours. |
-| `weekly_stop_percent` | It skips warmups when the weekly use is above this value, to save quota for your own work. |
-| `binary` | agent-warmup finds the agent CLI automatically. Set it only if detection fails. |
-
-## Commands
-
-```text
-agent-warmup                                 Open the terminal UI
-agent-warmup status [AGENT]                  Show the scheduler and every enabled agent, or one agent
-agent-warmup usage [AGENT]                   Read the usage of every enabled agent now, or one agent
-agent-warmup run [AGENT]                     Warm every enabled agent now, or one agent
-agent-warmup start | stop | restart          Install, remove, or reload the scheduler
-agent-warmup logs [-f]                       Show the warmup log
-agent-warmup detect [--apply]                Find the installed agent CLIs
-agent-warmup provider [list]                 List the agents
-agent-warmup provider AGENT enable|disable   Turn an agent on or off
-agent-warmup provider AGENT model NAME       Set an agent's model
-agent-warmup provider AGENT binary PATH      Set an agent's binary path
-agent-warmup upgrade                         Replace the binary with the latest release
-agent-warmup uninstall                       Remove the scheduler, tmux sessions, arm scripts, workdir, and cache
-agent-warmup version                         Print the version, commit, and build date
-agent-warmup completion bash|zsh|fish|powershell  Print a shell completion script
-```
-
-`AGENT` is an agent ID, for example `claude` or `codex`. Without it, `status`, `usage`, `run`, and the scheduler's hidden `tick` command act on every enabled agent. To change the work hours or the weekly stop, use the terminal UI or edit `config.toml`.
-
-The global flag `-v` (`--verbose`) logs debug details to stderr. Exit status 0 means success, 1 an error, and 2 a bad command line. When an arm script fails, `run` and the scheduler's hidden `tick` command print the agent and the script's status, for example `✗ kimi failed (status 7)`. Then they exit with 1.
-
-Run `agent-warmup --help` to see the paths of the configuration file, the cache, the logs, and the launchd plist.
-
-## Upgrade and uninstall
-
-`agent-warmup upgrade` downloads the latest GitHub release, makes sure that its checksum is correct, and replaces the binary in place. `agent-warmup version` prints the version you have.
-
-`agent-warmup uninstall` removes the scheduler entries, the tmux sessions, the arm scripts, the workdir when it is inside `WARMUP_HOME`, and the usage cache. It keeps `config.toml` and the logs. Delete the binary yourself if you no longer want it.
-
-## Docs
-
-- [Configuration](docs/configuration.md): `config.toml`, every setting, environment overrides, and the migration from `warmup.env`.
-- [Scheduling](docs/scheduling.md): when a tick warms, the 15-minute tick, launchd and cron, cooldowns, and binary detection.
-- [Supported providers](docs/providers.md): what each provider runs and how it reads usage.
-- [Architecture](docs/architecture.md): the package map and the flow of one tick.
-- [Development](docs/development.md): build from source, tests, lint, and releases.
-
-## License
-
-[MIT](LICENSE) © d0whc3r
+[Development](docs/development.md) • [Architecture](docs/architecture.md) • [MIT license](LICENSE)
