@@ -2,14 +2,46 @@
 
 Run `agent-warmup` without arguments. The overview lists every agent, its enabled state, work hours and session usage. The header shows whether the scheduler is running and when the UI last read its status. Press `u` to refresh.
 
-1. Choose an agent with `↑` or `↓`. Press `space` to enable or disable it. Only Claude starts enabled.
-2. Press `d` to find the selected agent’s CLI. Press `enter` to edit its model, hours, weekly limit or binary path. Return with `esc`.
-3. Review the enabled agents. Edits save immediately. An invalid edit leaves the file unchanged. Press `a` to install or update the schedule. Scheduled warmups use real quota.
-4. For a manual warmup, press `r` or type `/run`. Review **all enabled agents** and press `enter` to send requests or `esc` to cancel. The non-interactive CLI command `agent-warmup run` still runs immediately.
+## Contents
 
-Press `t` to switch between the overview and the 24-hour timeline. Each lane shows work hours, current and predicted windows, and the next check. `▼` marks the current time and `▽` marks the hour cursor. Use `[` and `]` to set the start and end of work hours.
+- [Agent overview](#agent-overview)
+- [Configure an agent](#configure-an-agent)
+- [Read the timeline](#read-the-timeline)
+- [Review a manual run](#review-a-manual-run)
+- [Key bar](#key-bar)
+- [Mouse](#mouse)
 
-The selected agent’s details and recent activity appear below the list. At 120 columns or wider, the editor opens alongside it. Press `/` for commands such as `hours claude 8-18`. Use `tab` to complete a command, agent or value.
+## Agent overview
+
+These screenshots use sample data. Claude is the only agent enabled on a fresh install.
+
+![Claude and Codex enabled, with session usage, estimated resets and the next check](screens/overview.png)
+
+## Configure an agent
+
+Use ↑ and ↓ to select an agent. Press `space` to turn it on or off and `d` to find its CLI. Press `enter` to open the editor. On terminals at least 120 columns wide, it opens alongside the overview.
+
+![Claude settings with work hours selected, Haiku as the model and a 90% weekly stop](screens/editor.png)
+
+Select **work hours**, press `enter` and type a range such as `8-18`. Press `enter` to save and `esc` to return. You can also press `/` and type `hours claude 8-18`. Use `tab` to complete a command, agent or value.
+
+Valid edits save immediately. An invalid edit leaves the file unchanged. Press `a` to install or update the schedule. **Scheduled warmups use real quota.**
+
+## Read the timeline
+
+Press `t` to switch between the overview and the timeline. Each row shows work hours, current and predicted windows, and the next check. When the schedule is inactive or changes are pending, the timeline is a preview.
+
+![Claude and Codex timelines showing work hours, active windows and predicted windows](screens/timeline.png)
+
+`▼` marks the current time. Use ← and → to move the hour cursor `▽`. Press `[` to start at that hour or `]` to end after it.
+
+## Review a manual run
+
+Press `r` or type `/run` to review **all enabled agents**, including those outside work hours.
+
+![Confirmation listing Claude and Codex, with Enter to run both or Esc to cancel](screens/review.png)
+
+Press `enter` to send requests or `esc` to cancel. The non-interactive CLI command `agent-warmup run` sends requests immediately.
 
 ## Key bar
 

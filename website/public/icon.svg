@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>agent-warmup</title>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="#172625" stroke="#f7f5eb" stroke-width="4"/>
+  <path d="M20 88 40 37h17L37 88zm25 0 20-51h17L62 88zm25 0 20-51h17L87 88z" fill="#ff601c"/>
+  <path d="M69 96h33" stroke="#f7f5eb" stroke-width="6"/>
+</svg>

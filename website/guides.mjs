@@ -1,8 +1,9 @@
-import { mkdir, readFile, readdir, writeFile, unlink } from 'node:fs/promises'
+import { cp, mkdir, readFile, readdir, writeFile, unlink } from 'node:fs/promises'
 
 // GitHub needs the H1 and local contents list. Starlight generates both.
 const output = 'src/content/docs'
 await mkdir(output, { recursive: true })
+await cp('../docs/screens', `${output}/screens`, { recursive: true })
 const guides = (await readdir('../docs')).filter(name => name.endsWith('.md'))
 for (const name of await readdir(output)) {
   if (name.endsWith('.md') && !guides.includes(name)) await unlink(`${output}/${name}`)

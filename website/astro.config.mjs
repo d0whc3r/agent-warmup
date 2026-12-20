@@ -9,7 +9,7 @@ export default defineConfig({
     starlight({
       title: 'agent-warmup',
       logo: { src: './public/mark.svg' },
-      favicon: '/mark.svg',
+      favicon: '/icon.svg',
       customCss: ['./src/styles.css'],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/d0whc3r/agent-warmup' }],
       sidebar: [
