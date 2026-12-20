@@ -215,7 +215,7 @@ func TestRender(t *testing.T) {
 		edits []func(*domain.Config)
 		keys  []string
 	}{
-		{"lanes", nil, nil},
+		{"lanes", nil, []string{"t"}},
 		{"all_agents", []func(*domain.Config){enableAll}, nil},
 		{"panel", nil, []string{"enter"}},
 		{"help", nil, []string{"?"}},
@@ -237,7 +237,7 @@ func TestRender(t *testing.T) {
 // TestRenderFits: every screen, with all seven agents enabled, fills the
 // terminal exactly and no line is wider than it.
 func TestRenderFits(t *testing.T) {
-	screens := map[string][]string{"lanes": nil, "panel": {"enter"}, "help": {"?"}, "logs": {"v"}, "command": {"/"}}
+	screens := map[string][]string{"overview": nil, "lanes": {"t"}, "review": {"r"}, "panel": {"enter"}, "help": {"?"}, "logs": {"v"}, "command": {"/"}}
 	for _, s := range append(sizes, size{"100x30", 100, 30}) {
 		for name, ks := range screens {
 			m, _ := newTestModel(t, s.w, s.h, enableAll)
@@ -294,7 +294,8 @@ func TestQuitWaitsForRunningJob(t *testing.T) {
 	m := newModel(ctx, deps)
 	m = update(m, tea.WindowSizeMsg{Width: 80, Height: 24})
 	m = update(m, snapshotMsg{snap: fakeSnapshot()})
-	_, cmd := m.Update(keyMsg("r"))
+	m = press(t, m, "r")
+	_, cmd := m.Update(keyMsg("enter"))
 	batch, ok := cmd().(tea.BatchMsg)
 	if !ok {
 		t.Fatal("run key did not return a batch")

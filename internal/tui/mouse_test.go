@@ -80,7 +80,9 @@ var barContexts = []struct {
 	keys   []string
 	labels []string
 }{
-	{"lanes", nil, []string{"on/off", "model", "work start/end", "weekly stop", "edit", "hour", "run now"}},
+	{"overview", nil, []string{"select", "on/off", "model", "detect", "edit", "timeline", "run all"}},
+	{"lanes", []string{"t"}, []string{"overview", "hour", "start/end"}},
+	{"review", []string{"r"}, []string{"run all", "cancel"}},
 	{"panel", []string{"enter", "down"}, []string{"field", "change", "type", "detect binary", "close"}},
 	{"field", []string{"enter", "down", "enter"}, []string{"save", "cancel"}},
 	{"command", []string{"/", "e", "n"}, []string{"complete", "run", "cancel"}},
@@ -166,6 +168,7 @@ func TestMouseSelectsLane(t *testing.T) {
 func TestMouseMovesHourCursor(t *testing.T) {
 	m, _ := newTestModel(t, 80, 24)
 	before := saved(t, m)
+	m = press(t, m, "t")
 	z := zoneOf(t, m, zoneHours, 1)
 	m = clickAt(t, m, hourX(z, 5), z.y)
 	m = send(t, m, tea.MouseReleaseMsg{X: hourX(z, 5), Y: z.y, Button: tea.MouseLeft})
@@ -179,6 +182,7 @@ func TestMouseMovesHourCursor(t *testing.T) {
 
 func TestMouseDragSetsWorkHours(t *testing.T) {
 	m, _ := newTestModel(t, 80, 24)
+	m = press(t, m, "t")
 	z := zoneOf(t, m, zoneHours, 0)
 	m = clickAt(t, m, hourX(z, 17), z.y)
 	m = send(t, m, tea.MouseMotionMsg{X: hourX(z, 12), Y: z.y + 3, Button: tea.MouseLeft})
@@ -237,6 +241,25 @@ func TestMousePanelField(t *testing.T) {
 		m = clickAt(t, m, z.x+3, z.y+1)
 		if m.panelRow != rowWeekly || !strings.Contains(line(m, z.y), markSelected+" weekly stop") {
 			t.Errorf("%s: panel row = %d, want %d:\n%s", s.name, m.panelRow, rowWeekly, frame(m))
+		}
+	}
+}
+
+func TestMouseReviewRun(t *testing.T) {
+	for _, s := range sizes {
+		m, c := newTestModel(t, s.w, s.h, enableAll)
+		for _, k := range []string{"r", "esc", "r", "enter"} {
+			z := chipOf(t, m, k)
+			m = clickAt(t, m, z.x, z.y)
+			if k != "enter" && c.run != 0 {
+				t.Fatalf("unexpected run after %q", k)
+			}
+			if k == "r" && !strings.Contains(frame(m), "agy") {
+				t.Fatal("last enabled agent missing from review")
+			}
+		}
+		if c.run != 1 {
+			t.Fatalf("expected one confirmed run, got %d", c.run)
 		}
 	}
 }

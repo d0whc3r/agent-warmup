@@ -48,7 +48,7 @@ func newStyles(isDark bool) styles {
 	return styles{
 		brand: fg("#5A3FC0", "#B9A6FF").Bold(true),
 		bold:  lipgloss.NewStyle().Bold(true),
-		dim:   fg("#8A8A8A", "#6C6C6C"),
+		dim:   fg("#616975", "#A1ACBC"),
 		good:  fg("#1A7F37", "#56D364"),
 		bad:   fg("#CF222E", "#FF7B72"),
 		warn:  fg("#9A6700", "#E3B341"),

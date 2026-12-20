@@ -84,7 +84,7 @@ func hourAt(z zone, x int) int {
 
 // wheel scrolls the log, or moves the lane selection.
 func (m model) wheel(msg tea.MouseWheelMsg) (tea.Model, tea.Cmd) {
-	if m.prompt != nil || m.focus == focusHelp {
+	if m.prompt != nil || m.focus == focusHelp || m.focus == focusRun {
 		return m, nil
 	}
 	if m.focus == focusLogs {

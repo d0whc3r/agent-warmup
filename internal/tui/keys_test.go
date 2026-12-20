@@ -122,7 +122,7 @@ func TestKeyWeeklyStop(t *testing.T) {
 
 func TestKeyRun(t *testing.T) {
 	m, c := newTestModel(t, 80, 24)
-	m = press(t, m, "r")
+	m = press(t, m, "r", "enter")
 	if c.run != 1 || m.busy != "" {
 		t.Fatalf("run calls = %d, busy = %q", c.run, m.busy)
 	}
@@ -133,7 +133,8 @@ func TestKeyRun(t *testing.T) {
 
 func TestKeyOneJobAtATime(t *testing.T) {
 	m, c := newTestModel(t, 80, 24)
-	next, _ := m.Update(keyMsg("r"))
+	m = press(t, m, "r")
+	next, _ := m.Update(keyMsg("enter"))
 	m = press(t, next.(model), "a")
 	if c.apply != 0 || !strings.Contains(m.note.text, "wait: "+jobRun) {
 		t.Errorf("apply ran during a run: calls %d, note %q", c.apply, m.note.text)
@@ -296,5 +297,60 @@ func TestDisableLastAgent(t *testing.T) {
 	m = press(t, m, "space", "down", "space")
 	if got := saved(t, m).Enabled(); len(got) != 0 || m.note.kind != noteOK {
 		t.Fatalf("enabled = %v, note = %+v", got, m.note)
+	}
+}
+
+func TestSetupFlow(t *testing.T) {
+	for _, s := range sizes {
+		m, c := newTestModel(t, s.w, s.h)
+		m = update(m, snapshotMsg{})
+		for _, label := range []string{"Get started", "space", "detect", "apply", "quota"} {
+			if !strings.Contains(frame(m), label) {
+				t.Fatalf("missing %q\n%s", label, frame(m))
+			}
+		}
+		assertFits(t, frame(m), s.w, s.h)
+		if !strings.Contains(frame(m), "No activity recorded") {
+			t.Fatalf("missing empty state\n%s", frame(m))
+		}
+		m = press(t, m, "t")
+		if !strings.Contains(frame(m), "Preview") {
+			t.Fatalf("inactive schedule shown as live\n%s", frame(m))
+		}
+		m = press(t, m, "t", "down", "d", "enter", "esc", "a")
+		if c.detect != 1 || c.apply != 1 || c.run != 0 || strings.Contains(frame(m), "Get started") {
+			t.Fatalf("unexpected setup %+v\n%s", c, frame(m))
+		}
+	}
+}
+
+func TestReviewRun(t *testing.T) {
+	for _, ks := range [][]string{{"r"}, {"/", "r", "u", "n", "enter"}} {
+		m, c := newTestModel(t, 80, 24)
+		m = press(t, m, ks...)
+		if c.run != 0 || !strings.Contains(frame(m), "claude, codex") || !strings.Contains(frame(m), "quota") {
+			t.Fatalf("missing quota review, calls %+v\n%s", c, frame(m))
+		}
+		m = press(t, m, "esc")
+		if c.run != 0 || !strings.Contains(frame(m), "Agents") {
+			t.Fatalf("cancel failed\n%s", frame(m))
+		}
+	}
+}
+
+func TestEditDuringApply(t *testing.T) {
+	m, _ := newTestModel(t, 80, 24)
+	m = update(m, keyMsg("a"))
+	m = press(t, m, "space")
+	if !saved(t, m).Providers[domain.Claude].Enabled || m.note.kind != noteFail {
+		t.Fatalf("schedule changed while applying: %+v", m.note)
+	}
+}
+
+func TestRunWithoutAgents(t *testing.T) {
+	m, c := newTestModel(t, 80, 24)
+	m = press(t, m, "space", "down", "space", "r")
+	if c.run != 0 || !strings.Contains(m.note.text, "space") {
+		t.Fatalf("run without agents: %+v, %+v", c, m.note)
 	}
 }

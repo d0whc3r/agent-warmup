@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 
@@ -35,7 +36,7 @@ var actions = []action{
 	{"hours", "<agent> <start>-<end>", "set the work hours", []argKind{argAgent, argValue}, edit(effectSchedule, setHours)},
 	{"weekly", "<agent> <percent>", "skip warmups above this weekly use", []argKind{argAgent, argValue}, edit(effectConfig, setWeekly)},
 	{"detect", "<agent>", "find the binary and save its path", []argKind{argAgent}, detectAction},
-	{"run", "", "warm every enabled agent now", nil, job(jobRun)},
+	{"run", "", "review a warmup for all enabled agents", nil, reviewRun},
 	{"apply", "", "install the scheduler with this config", nil, job(jobApply)},
 	{"stop", "", "remove the schedulers", nil, job(jobStop)},
 	{"refresh", "", "read the scheduler, cache, and log again", nil, job(jobRefresh)},
@@ -81,6 +82,17 @@ func (m model) runLine(line string) (model, tea.Cmd, bool) {
 
 func job(name string) func(m model, _ []string) (model, tea.Cmd, error) {
 	return func(m model, _ []string) (model, tea.Cmd, error) { return m.start(name, m.jobCmd(name)) }
+}
+
+func reviewRun(m model, _ []string) (model, tea.Cmd, error) {
+	if m.busy != "" {
+		return m, nil, fmt.Errorf("wait: %s is still running", m.busy)
+	}
+	if len(m.cfg.Enabled()) == 0 {
+		return m, nil, errors.New("select an agent and press space to enable it")
+	}
+	m.focus, m.drag, m.note = focusRun, nil, note{}
+	return m, nil, nil
 }
 
 func detectAction(m model, args []string) (model, tea.Cmd, error) {

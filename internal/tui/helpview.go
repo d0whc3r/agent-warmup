@@ -33,7 +33,7 @@ func (m model) helpView(w int) []string {
 		lines = append(lines, strings.TrimRight(b.String(), " "))
 	}
 	lines = append(lines,
-		m.st.dim.Render("Mouse: click a lane, hour, field, or key. Drag across hours to set work hours."),
+		m.st.dim.Render("Press t for the timeline. Drag across hours to set the workday."),
 		m.st.dim.Render("Edits save at once. Schedule edits show "+markPending+" unapplied until you press a."))
 	return truncLines(lines, w)
 }

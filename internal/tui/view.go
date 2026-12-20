@@ -16,7 +16,7 @@ const (
 	drawerWidth = 40
 	headerRows  = 1
 	barRows     = 2 // the key bar
-	chipGap     = 2 // cells between two chips
+	chipGap     = 1 // cells between two chips
 )
 
 // zoneKind is what a click on a zone does.
@@ -105,6 +105,14 @@ func (m model) frame() part {
 func (m model) bodyView(h int) part {
 	w := m.width
 	switch {
+	case m.focus == focusRun:
+		lines := []string{
+			"", m.st.bold.Render("  Run a warmup now?"), "",
+			"  All enabled agents: " + strings.Join(names(m.cfg.Enabled()), ", "), "",
+			m.st.warn.Render("  Each request uses real quota, even outside work hours."),
+			"  Press Enter to run or Esc to return without sending requests.",
+		}
+		return part{lines: truncLines(lines, w)}.fit(h)
 	case m.focus == focusHelp:
 		return part{lines: m.helpView(w)}.fit(h)
 	case m.focus == focusLogs:
@@ -117,9 +125,14 @@ func (m model) bodyView(h int) part {
 	return m.mainView(w, h)
 }
 
-// mainView is the lanes over the detail of the selected agent.
+// mainView shows the overview or timeline above the detail of the selected agent.
 func (m model) mainView(w, h int) part {
-	p := m.timelineView(w)
+	var p part
+	if m.timeline {
+		p = m.timelineView(w)
+	} else {
+		p = m.overview(w)
+	}
 	p.lines = append(p.lines, "")
 	if rest := h - len(p.lines); rest > 0 {
 		p.lines = append(p.lines, m.detailView(w, rest)...)
@@ -146,20 +159,26 @@ func (m model) withDrawer(w, h int) part {
 // running job on the right. The left part gives way first.
 func (m model) headerView() string {
 	state := m.st.dim.Render(markChecking + " checking")
+	if m.snap == nil && m.busy != jobRefresh {
+		state = m.st.warn.Render("unknown")
+	}
 	if m.snap != nil && m.snap.Active {
 		state = m.st.good.Render(markOn + " active")
 	}
 	if m.snap != nil && !m.snap.Active {
 		state = m.st.warn.Render(markOff + " inactive")
 	}
-	left := " " + m.st.brand.Render("agent-warmup") + " " + state
-	if next := m.nextTick(); m.snap != nil && m.snap.Active && !next.IsZero() {
-		left += m.st.dim.Render(" · next tick " + m.clock(next))
+	left := " " + m.st.brand.Render("agent-warmup") + "   Scheduler " + state
+	if next := m.nextTick(); m.scheduleLive() && !next.IsZero() {
+		left += m.st.dim.Render(" · next check " + m.clock(next))
 	}
 
 	var right []string
 	if m.unapplied {
-		right = append(right, m.st.warn.Render(markPending+" unapplied"))
+		right = append(right, m.st.warn.Render(markPending+" unapplied · a to apply"))
+	}
+	if !m.refreshed.IsZero() && !m.unapplied && m.busy == "" {
+		right = append(right, m.st.dim.Render("Read "+m.stamp(m.refreshed)))
 	}
 	if m.busy != "" {
 		right = append(right, m.spin.View()+" "+m.busy+ellipsis)

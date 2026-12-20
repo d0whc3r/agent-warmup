@@ -119,10 +119,11 @@ func (m model) handleResult(msg tea.Msg) (model, tea.Cmd) {
 	case snapshotMsg:
 		m.busy = ""
 		if msg.err != nil {
-			m.note = note{noteFail, "status: " + msg.err.Error()}
+			m.note = note{noteFail, "Refresh failed (u to retry): " + msg.err.Error()}
 			return m, nil
 		}
 		m.snap = &msg.snap
+		m.refreshed = m.deps.Now()
 		m.reproject()
 	case doneMsg:
 		m.busy = ""

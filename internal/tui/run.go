@@ -1,6 +1,5 @@
 // Package tui is the interactive terminal UI that agent-warmup opens when it
-// runs without a subcommand. It shows one 24-hour lane per agent on a single
-// screen.
+// runs without a subcommand. It opens on the agent overview.
 package tui
 
 import (

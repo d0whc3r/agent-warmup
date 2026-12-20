@@ -15,29 +15,35 @@ func (m model) detailView(w, h int) []string {
 	id, pc, lane := m.selAgent(), m.selCfg(), m.selLane()
 	lines := []string{
 		m.detailRule(w),
-		"model " + pc.Model + " · work " + workText(pc) + " · weekly stop " + fmt.Sprintf("%d%%", pc.WeeklyStopPercent),
-		"binary " + pc.Binary,
+		fmt.Sprintf("  Model     %s   ·   Hours %s   ·   Weekly stop %d%%", pc.Model, workText(pc), pc.WeeklyStopPercent),
+		"  CLI       " + pc.Binary,
 	}
 	if pc.Enabled {
 		u := m.usage[id]
-		usage := "usage " + u.Session + " · week " + u.Week
+		usage := "  Usage     " + u.Session + " · week " + u.Week
 		if u.Age != "" {
 			usage += " · read " + u.Age
 		}
-		lines = append(lines, usage, m.nextText(lane))
+		lines = append(lines, usage)
+		if m.scheduleLive() {
+			lines = append(lines, m.nextText(lane))
+		}
 	} else {
-		lines = append(lines, m.st.dim.Render(markOff+" off · press space to turn it on"))
+		lines = append(lines, m.st.dim.Render("  Press space to enable this agent."))
 	}
 
+	if h-len(lines) >= 3 {
+		lines = append(lines, "", m.st.dim.Render("  Recent activity"))
+	}
 	var log []string
 	if m.snap != nil {
 		entries := warmup.AgentLog(id, m.snap.Log)
 		for i := len(entries) - 1; i >= 0 && len(log) < h-len(lines); i-- {
-			log = append(log, m.st.dim.Render(m.stamp(entries[i].At))+" "+entries[i].Text)
+			log = append(log, m.st.dim.Render("  "+m.stamp(entries[i].At))+"  "+entries[i].Text)
 		}
 	}
 	if len(log) == 0 {
-		log = []string{m.st.dim.Render("no log lines for " + string(id) + " yet")}
+		log = []string{m.st.dim.Render("  No activity recorded for " + string(id) + " yet.")}
 	}
 	return fitLines(truncLines(append(lines, log...), w), h)
 }
@@ -52,13 +58,13 @@ func (m model) detailRule(w int) string {
 // nextText names the next warmup and what the next tick decides.
 func (m model) nextText(lane warmup.Lane) string {
 	if lane.Next.IsZero() {
-		return "no tick scheduled"
+		return "  Next      No checks scheduled"
 	}
-	text := fmt.Sprintf("tick %s %s: %s", m.clock(lane.Next), lane.Decision.Action, lane.Decision.Reason)
+	text := " · check " + m.clock(lane.Next) + " · " + lane.Decision.Reason
 	if lane.NextWarm.IsZero() {
-		return "no warmup in the next 24h · " + text
+		return "  Next      No warmup in 24h" + text
 	}
-	return "next warmup " + m.clock(lane.NextWarm) + " · " + text
+	return "  Next      Estimated warmup " + m.clock(lane.NextWarm) + text
 }
 
 // clock is "15:04" today and "tomorrow 15:04" after midnight.

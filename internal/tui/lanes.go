@@ -61,7 +61,11 @@ func dayStart(now time.Time) time.Time {
 // before it, so a click on the strip hits the strip.
 func (m model) timelineView(w int) part {
 	g := newGeometry(w)
-	p := part{lines: []string{"", m.scaleRow(g), m.markerRow(g)}}
+	title := ""
+	if !m.scheduleLive() {
+		title = m.st.warn.Render("  Preview only · checks assume the saved schedule is active")
+	}
+	p := part{lines: []string{title, m.scaleRow(g), m.markerRow(g)}}
 	for i := range m.lanes {
 		y := len(p.lines)
 		p.zones = append(p.zones,

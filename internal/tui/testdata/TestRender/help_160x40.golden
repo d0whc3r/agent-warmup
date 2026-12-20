@@ -1,11 +1,11 @@
- agent-warmup ● active · next tick 13:45
-↑/k previous agent            space on/off           r run now        
+ agent-warmup   Scheduler ● active · next check 13:45                                                                                                 Read 13:42
+↑/k previous agent            space on/off           r run all        
 ↓/j next agent                enter edit             a apply          
 ←/h earlier hour              m     model            x stop schedulers
 →/l later hour                w     weekly stop      v log            
 [   work starts at cursor     d     detect binary    u refresh        
 ]   work ends after cursor    /     command          ? keys           
-                                                     q quit           
+t   timeline                                         q quit           
 Commands · press / and type one, tab completes
 toggle <agent>                                       weekly <agent> <percent>                             edit [agent]
 enable <agent>                                       detect <agent>                                       logs
@@ -13,7 +13,7 @@ disable <agent>                                      run                        
 model <agent> [model]                                apply                                                quit
 binary <agent> <path>                                stop
 hours <agent> <start>-<end>                          refresh
-Mouse: click a lane, hour, field, or key. Drag across hours to set work hours.
+Press t for the timeline. Drag across hours to set the workday.
 Edits save at once. Schedule edits show ◇ unapplied until you press a.
 
 
@@ -36,4 +36,4 @@ Edits save at once. Schedule edits show ◇ unapplied until you press a.
 
 
 
- esc  close   q  quit
+ esc  close  q  quit

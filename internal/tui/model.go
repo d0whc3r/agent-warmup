@@ -24,6 +24,7 @@ type focus string
 const (
 	focusLanes focus = "lanes"
 	focusPanel focus = "panel"
+	focusRun   focus = "review run"
 	focusHelp  focus = "help"
 	focusLogs  focus = "logs"
 )
@@ -63,6 +64,8 @@ type model struct {
 	lanes     []warmup.Lane
 	usage     map[domain.ProviderID]provider.UsageView
 	now       time.Time
+	timeline  bool
+	refreshed time.Time
 	unapplied bool   // a schedule change is saved but not applied
 	busy      string // the running job, or "" when idle
 	note      note
@@ -185,6 +188,22 @@ func (m model) handleKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		return m.promptKey(msg)
 	}
 	switch m.focus {
+	case focusRun:
+		switch {
+		case key.Matches(msg, keys.Close):
+			m.focus = focusLanes
+		case key.Matches(msg, keys.Quit):
+			return m, tea.Quit
+		case key.Matches(msg, keys.Confirm):
+			m.focus = focusLanes
+			next, cmd, err := m.start(jobRun, m.jobCmd(jobRun))
+			if err != nil {
+				m.note = note{noteFail, err.Error()}
+				return m, nil
+			}
+			return next, cmd
+		}
+		return m, nil
 	case focusPanel:
 		return m.panelKey(msg)
 	case focusHelp:
@@ -204,10 +223,16 @@ func (m model) laneKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	case key.Matches(msg, keys.Down):
 		m.sel = (m.sel + 1) % len(domain.ProviderIDs)
 		return m, nil
+	case key.Matches(msg, keys.Timeline):
+		m.timeline = !m.timeline
+		m.drag = nil
+		return m, nil
 	case key.Matches(msg, keys.Left):
+		m.timeline = true
 		m.cursor = (m.cursor + domain.HoursPerDay - 1) % domain.HoursPerDay
 		return m, nil
 	case key.Matches(msg, keys.Right):
+		m.timeline = true
 		m.cursor = (m.cursor + 1) % domain.HoursPerDay
 		return m, nil
 	case key.Matches(msg, keys.Command):
@@ -235,6 +260,10 @@ func (m model) helpKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 }
 
 func agentIndex(id domain.ProviderID) int { return slices.Index(domain.ProviderIDs, id) }
+
+func (m model) scheduleLive() bool {
+	return m.snap != nil && m.snap.Active && !m.unapplied
+}
 
 func (m model) selAgent() domain.ProviderID   { return domain.ProviderIDs[m.sel] }
 func (m model) selID() string                 { return string(m.selAgent()) }

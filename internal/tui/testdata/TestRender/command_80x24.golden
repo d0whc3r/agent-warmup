@@ -1,24 +1,24 @@
- agent-warmup ● active · next tick 13:45
+ agent-warmup   Scheduler ● active · next check 13:45                 Read 13:42
 
-           00      04      08      12      16      20       Fri Nov 27
-                                     ▽▼                     ▼ 13:42  ▽ 13:00
-▸ claude   ················░░░░░██████◆███▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ 42% · resets 15:30
-  codex    ················░░░░░░█████◆████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ active (estimated) …
-  zai      ················································ off
-  kimi     ················································ off
-  opencode ················································ off
-  minimax  ················································ off
-  agy      ················································ off
-           █ armed  ▒ predicted  ░ work hours  · off  ◆ next tick
+  Overview   2 of 7 agents enabled
+
+  Agents       State    Hours    Session usage
+▸ claude       ● on     08-23    42% · resets 15:30
+  codex        ● on     08-23    active (estimated) · resets 16:05
+  zai          ○ off
+  kimi         ○ off
+  opencode     ○ off
+  minimax      ○ off
+  agy          ○ off
 
 ─ claude · Claude Code · ● on ──────────────────────────────────────────────────
-model haiku · work 08-23 · weekly stop 90%
-binary ~/.local/bin/claude
-usage 42% · resets 15:30 · week 18% · resets Dec 1 09:00 · read 5m ago
-next warmup 15:30 · tick 13:45 skip-active: window active until 15:30
-13:30 TICK [claude] skip-active — window active until 15:30 [via probe]
-10:30 DONE claude (status=0)
-10:30 OK: Claude Code replied -> usage window armed
+  Model     haiku   ·   Hours 08-23   ·   Weekly stop 90%
+  CLI       ~/.local/bin/claude
+  Usage     42% · resets 15:30 · week 18% · resets Dec 1 09:00 · read 5m ago
+  Next      Estimated warmup 15:30 · check 13:45 · window active until 15:30
+
+  Recent activity
+  13:30  TICK [claude] skip-active — window active until 15:30 [via probe]
 / hours                                                                         
- tab  complete   enter  run   esc  cancel
+ tab  complete  enter  run  esc  cancel
 hours

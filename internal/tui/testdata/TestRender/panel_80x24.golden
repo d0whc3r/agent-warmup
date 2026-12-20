@@ -1,4 +1,4 @@
- agent-warmup ● active · next tick 13:45
+ agent-warmup   Scheduler ● active · next check 13:45                 Read 13:42
 
 Edit claude · Claude Code
 ▸ enabled      ‹ ● on ›
@@ -20,5 +20,5 @@ Edit claude · Claude Code
 
 
 
- ↑   ↓  field   ←   →  change   enter  type   d  detect binary   esc  close
- ?  keys   q  quit
+ ↑   ↓  field  ←   →  change  enter  type  d  detect binary  esc  close
+ ?  keys  q  quit

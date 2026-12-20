@@ -40,6 +40,10 @@ func edit(e effect, fn editFn) func(m model, args []string) (model, tea.Cmd, err
 // save validates and writes next through config.Save. On error the model
 // keeps the old config.
 func (m model) save(next domain.Config, e effect, text string) (model, error) {
+	// A successful apply clears the pending marker for the config it started with.
+	if e == effectSchedule && m.busy == jobApply {
+		return m, errors.New("schedule is being applied, retry this edit when it finishes")
+	}
 	if err := config.Save(m.deps.Paths, next); err != nil {
 		return m, err
 	}

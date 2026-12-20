@@ -65,37 +65,25 @@ agent-warmup start
 
 ## The terminal UI
 
-Run `agent-warmup` with no arguments to open the terminal UI. It is one screen with a 24-hour lane for each agent:
+Run `agent-warmup` without arguments. The overview lists every agent, its enabled state, work hours and session usage. The header shows whether the scheduler is running and when the UI last read its status. Press `u` to refresh.
 
-```
- agent-warmup ● active · next tick 13:45
+1. Choose an agent with `↑` or `↓`. Press `space` to enable or disable it. Only Claude starts enabled.
+2. Press `d` to find the selected agent’s CLI. Press `enter` to edit its model, hours, weekly limit or binary path. Return with `esc`.
+3. Review the enabled agents. Edits save immediately. An invalid edit leaves the file unchanged. Press `a` to install or update the schedule. Scheduled warmups use real quota.
+4. For a manual warmup, press `r` or type `/run`. Review **all enabled agents** and press `enter` to send requests or `esc` to cancel. The non-interactive CLI command `agent-warmup run` still runs immediately.
 
-           00      04      08      12      16      20       Fri Nov 27
-                                     ▽▼                     ▼ 13:42  ▽ 13:00
-▸ claude   ················░░░░░██████◆███▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ 42% · resets 15:30
-  codex    ················░░░░░░█████◆████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ active (estimated) …
-  zai      ················································ off
-           █ armed  ▒ predicted  ░ work hours  · off  ◆ next tick
+Press `t` to switch between the overview and the 24-hour timeline. Each lane shows work hours, current and predicted windows, and the next check. `▼` marks the current time and `▽` marks the hour cursor. Use `[` and `]` to set the start and end of work hours.
 
- space  on/off   m  model   [   ]  work start/end   w  weekly stop   enter  edit
- ←   →  hour   r  run now   a  apply   v  log   /  command   ?  keys   q  quit
-```
-
-- Each lane shows the work hours, the usage windows that are armed now, the windows that the coming ticks will arm, and the next tick. The text on the right is the session usage.
-- `▼` marks the current time. `▽` marks the hour cursor, which the `[` and `]` keys use.
-- Below the lanes, the detail area shows the selected agent: its model, work hours, weekly stop, binary, usage, next tick, and its newest log lines.
-- The edit panel (`enter`) changes the selected agent. Under each field, one line tells why the field exists. On a terminal 120 columns wide or more, the panel opens on the right of the lanes, so you see each change on the lanes at once.
-- The command line (`/`) runs the same actions as the keys, for example `hours claude 8-18` or `model codex gpt-5.6-sol`. `tab` completes the command, the agent, and the value. `?` lists every command.
-
-The UI saves each change to the configuration file at once. An edit that is not valid shows the error and does not change the file. A change to the schedule shows `◇ unapplied` until you press `a`.
+The selected agent’s details and recent activity appear below the list. At 120 columns or wider, the editor opens alongside it. Press `/` for commands such as `hours claude 8-18`. Use `tab` to complete a command, agent or value.
 
 ### Key bar
 
-The two lines at the bottom are the key bar. Each key shows in a box, followed by what it does. The key bar changes with what is open: the lanes, the edit panel, the command line, a typed value, the log, or the help. `?` shows every key.
+The two lines at the bottom are the key bar. Each key shows in a box, followed by what it does. The key bar changes with what is open: the overview, timeline, run confirmation, edit panel, the command line, a typed value, the log, or the help. `?` shows every key.
 
 | Key | Action |
 | --- | --- |
 | `↑`/`↓` or `k`/`j` | Select the previous or next agent |
+| `t` | Switch between the overview and timeline |
 | `←`/`→` or `h`/`l` | Move the hour cursor |
 | `space` | Turn the agent on or off |
 | `m` | Use the next suggested model |
@@ -103,7 +91,7 @@ The two lines at the bottom are the key bar. Each key shows in a box, followed b
 | `w` | Type the weekly stop percent |
 | `enter` | Open the edit panel |
 | `d` | Detect the agent's binary |
-| `r` | Run a warmup of every enabled agent now |
+| `r` | Review a warmup for all enabled agents |
 | `a` | Apply the schedule (install the scheduler) |
 | `x` | Stop the scheduler |
 | `v` | View warmup.log |
@@ -119,7 +107,7 @@ In the edit panel, `↑`/`↓` select a field, `←`/`→` change it, and `enter
 
 The mouse does the same things as the keys. Every action still has a key.
 
-- Click a lane to select it.
+- Click an agent in either view to select it.
 - Click a lane's hour strip to move the hour cursor to that hour.
 - Drag across the hour strip to set the work hours: they start at the hour where you press and end after the hour where you release.
 - Use the wheel to move through the lanes, or to scroll the log.

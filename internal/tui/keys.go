@@ -13,7 +13,7 @@ type keyMap struct {
 	Up, Down, Left, Right key.Binding
 
 	Toggle, Edit, Model, Weekly, Detect key.Binding
-	Start, End                          key.Binding
+	Timeline, Start, End                key.Binding
 	Run, Apply, Stop, Logs, Refresh     key.Binding
 
 	Command, Help, Quit, Close, Confirm, Complete key.Binding
@@ -31,10 +31,11 @@ var keys = keyMap{
 	Weekly: key.NewBinding(key.WithKeys("w"), key.WithHelp("w", "weekly stop")),
 	Detect: key.NewBinding(key.WithKeys("d"), key.WithHelp("d", "detect binary")),
 
-	Start: key.NewBinding(key.WithKeys("["), key.WithHelp("[", "work starts at cursor")),
-	End:   key.NewBinding(key.WithKeys("]"), key.WithHelp("]", "work ends after cursor")),
+	Timeline: key.NewBinding(key.WithKeys("t"), key.WithHelp("t", "timeline")),
+	Start:    key.NewBinding(key.WithKeys("["), key.WithHelp("[", "work starts at cursor")),
+	End:      key.NewBinding(key.WithKeys("]"), key.WithHelp("]", "work ends after cursor")),
 
-	Run:     key.NewBinding(key.WithKeys("r"), key.WithHelp("r", "run now")),
+	Run:     key.NewBinding(key.WithKeys("r"), key.WithHelp("r", "run all")),
 	Apply:   key.NewBinding(key.WithKeys("a"), key.WithHelp("a", "apply")),
 	Stop:    key.NewBinding(key.WithKeys("x"), key.WithHelp("x", "stop schedulers")),
 	Logs:    key.NewBinding(key.WithKeys("v"), key.WithHelp("v", "log")),
@@ -86,7 +87,7 @@ func relabel(b key.Binding, desc string) key.Binding {
 // fullHelp is the key list of the help screen, one group per column.
 func fullHelp() [][]key.Binding {
 	return [][]key.Binding{
-		{relabel(keys.Up, "previous agent"), relabel(keys.Down, "next agent"), keys.Left, keys.Right, keys.Start, keys.End},
+		{relabel(keys.Up, "previous agent"), relabel(keys.Down, "next agent"), keys.Left, keys.Right, keys.Start, keys.End, keys.Timeline},
 		{keys.Toggle, keys.Edit, keys.Model, keys.Weekly, keys.Detect, keys.Command},
 		{keys.Run, keys.Apply, keys.Stop, keys.Logs, keys.Refresh, keys.Help, keys.Quit},
 	}
@@ -115,6 +116,8 @@ func (m model) keyBar() [barRows][]chip {
 		return [barRows][]chip{{one(keys.Confirm), one(relabel(keys.Close, "cancel"))}}
 	}
 	switch m.focus {
+	case focusRun:
+		return [barRows][]chip{{one(relabel(keys.Confirm, "run all")), one(relabel(keys.Close, "cancel"))}}
 	case focusPanel:
 		return [barRows][]chip{
 			{pair(keys.Up, keys.Down, "field"), pair(keys.Left, keys.Right, "change"), one(relabel(keys.Edit, "type")), one(keys.Detect), one(keys.Close)},
@@ -126,9 +129,13 @@ func (m model) keyBar() [barRows][]chip {
 		return [barRows][]chip{{pair(keys.Up, keys.Down, "scroll"), one(keys.Close), one(keys.Quit)}}
 	case focusLanes:
 	}
+	agent := []chip{pair(keys.Up, keys.Down, "select"), one(keys.Toggle), one(keys.Edit), one(relabel(keys.Detect, "detect")), one(keys.Model), one(keys.Timeline)}
+	if m.timeline {
+		agent = []chip{one(relabel(keys.Timeline, "overview")), pair(keys.Left, keys.Right, "hour"), pair(keys.Start, keys.End, "start/end"), one(keys.Edit), one(keys.Toggle)}
+	}
 	return [barRows][]chip{
-		{one(keys.Toggle), one(keys.Model), pair(keys.Start, keys.End, "work start/end"), one(keys.Weekly), one(keys.Edit)},
-		{pair(keys.Left, keys.Right, "hour"), one(keys.Run), one(keys.Apply), one(keys.Logs), one(keys.Command), one(keys.Help), one(keys.Quit)},
+		agent,
+		{one(keys.Apply), one(keys.Run), one(keys.Logs), one(keys.Refresh), one(keys.Command), one(keys.Help), one(keys.Quit)},
 	}
 }
 
