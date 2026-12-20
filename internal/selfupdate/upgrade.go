@@ -155,7 +155,7 @@ func install(ctx context.Context, tag, target string) error {
 	if got != want {
 		return fmt.Errorf("checksum mismatch for %s: want %s, got %s", asset, want, got)
 	}
-	if err := os.Chmod(tmp.Name(), binaryMode); err != nil {
+	if err := os.Chmod(tmp.Name(), binaryMode); err != nil { //nolint:gosec // the installed binary must remain executable
 		return fmt.Errorf("chmod %s: %w", tmp.Name(), err)
 	}
 	if err := os.Rename(tmp.Name(), target); err != nil {
