@@ -50,7 +50,7 @@ func EnsureArmScript(p paths.Paths, prov Provider) (string, error) {
 	if err := atomicfile.Write(path, script); err != nil {
 		return "", fmt.Errorf("write arm script: %w", err)
 	}
-	if err := os.Chmod(path, armScriptMode); err != nil {
+	if err := os.Chmod(path, armScriptMode); err != nil { //nolint:gosec // only the owner can execute the arm script
 		return "", fmt.Errorf("chmod arm script: %w", err)
 	}
 	return path, nil

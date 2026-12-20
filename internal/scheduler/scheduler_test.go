@@ -228,6 +228,14 @@ func TestApplyLaunchd(t *testing.T) {
 	if _, err := Apply(ctx, s.Paths, cfg); err != nil {
 		t.Fatal(err)
 	}
+	info, err := os.Stat(s.Paths.Plist)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := info.Mode().Perm(); got != 0o600 {
+		t.Errorf("plist permissions = %o, want 600", got)
+	}
+
 	data, err := os.ReadFile(s.Paths.Plist)
 	if err != nil {
 		t.Fatal(err)
