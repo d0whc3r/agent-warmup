@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.1](https://github.com/d0whc3r/agent-warmup/compare/v2.2.0...v2.2.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* publish releases only after verifying all uploaded assets ([5521016](https://github.com/d0whc3r/agent-warmup/commit/55210166bf2e9270be991c61a576093df04381a4))
+
 ## [2.2.0](https://github.com/d0whc3r/agent-warmup/compare/v2.1.0...v2.2.0) (2026-12-20)
 
 
