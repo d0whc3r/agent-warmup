@@ -12,3 +12,5 @@ coverage.out
 website/node_modules/
 website/.astro/
 website/src/content/docs/
+website/panel/.astro/
+website/panel/node_modules/

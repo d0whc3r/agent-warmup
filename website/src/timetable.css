@@ -1,0 +1,14 @@
+@import '@fontsource-variable/archivo';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+
+:root {
+  --paper: #f7f5eb;
+  --ink: #172625;
+  --accent: #ff601c;
+  --rust: #a4350c;
+  --rule: #a6aca2;
+  --muted: #505d58;
+  --track: #d3d5ca;
+  --font: 'Archivo Variable', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}

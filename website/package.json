@@ -3,6 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "panel": "astro build --root panel",
         "dev": "astro dev",
         "build": "astro build",
         "preview": "astro preview",

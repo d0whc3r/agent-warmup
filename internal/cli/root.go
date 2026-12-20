@@ -118,7 +118,7 @@ func (a *app) rootCmd() *cobra.Command {
 	root.AddCommand(
 		a.statusCmd(), a.usageCmd(), a.runCmd(), a.tickCmd(),
 		a.startCmd(), a.stopCmd(), a.restartCmd(), a.logsCmd(),
-		a.detectCmd(), a.providerCmd(),
+		a.detectCmd(), a.providerCmd(), a.webCmd(),
 		a.upgradeCmd(), a.uninstallCmd(), a.versionCmd(), a.cleanLegacyCmd(),
 	)
 	return root

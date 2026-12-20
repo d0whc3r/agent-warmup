@@ -22,6 +22,8 @@ make install               # installs into $(go env GOPATH)/bin
 
 Set `WARMUP_HOME` to a scratch directory to keep a dev build away from your real `~/.agent-warmup`.
 
+The [web panel](web.md) uses plain Astro in `website/panel`. After editing the panel or its shared styles, run `cd website && npm ci && npm run panel` in a subshell, then `make build` from the repository root. Include the rebuilt files in `internal/cli/panel` with the source changes. Go embeds that directory so ordinary builds and releases work without Node.js.
+
 See [architecture](architecture.md) for the package map.
 
 ## Checks

@@ -1,0 +1,74 @@
+/* Hallmark · theme: custom · idea: "Compare work hours on one timetable" · vibe: "paper timetable" · light/grotesk-heavy/warm · ink and orange · Archivo and IBM Plex Mono */
+/* Critique: Label every range so the track can be read without color. */
+@import '../../src/timetable.css';
+:root {
+  --veil: #17262599;
+  font: 16px/1.4 var(--font);
+  background: var(--paper);
+  color: var(--ink);
+  accent-color: var(--rust);
+}
+* { box-sizing: border-box }
+html, body { overflow-x: clip }
+body { margin: auto; width: min(1120px, 92%); padding-bottom: 4rem }
+header, strong, nav, .summary, .actions, .heading, .hours, .path, .times, .enable {
+  display: flex; align-items: center; gap: .75rem;
+}
+header, .heading, .summary, .hours { justify-content: space-between }
+header { padding: 1.25rem 0; border-bottom: 2px solid; flex-wrap: wrap }
+header strong { font-size: 1.35rem; letter-spacing: -.03em }
+nav { margin-right: auto; margin-left: 2rem; gap: 1.6rem }
+a { color: inherit; text-underline-offset: .3em }
+a:hover { color: var(--rust) }
+time, pre, .hours, .quota, .range, .model { font-family: var(--mono) }
+h1,h2,p { margin: 0; min-width: 0; overflow-wrap: break-word }
+h1,h2 { text-wrap: balance; letter-spacing: -.04em; font-weight: 750; line-height: 1.1 }
+h1 { font-size: clamp(2.7rem,5vw,4.4rem); margin-bottom: .6rem }
+h2 { font-size: 1.65rem }
+.summary { padding: 2.4rem 0; flex-wrap: wrap }
+.actions { flex-wrap: wrap; gap: .5rem }
+button, input { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--rule); border-radius: 5px; padding: .6rem .9rem; min-width: 0 }
+button { cursor: pointer; font-weight: 600; border-color: var(--ink) }
+.primary { background: var(--accent); border-color: var(--accent) }
+button:enabled:hover { background: var(--ink); color: var(--paper) }
+button:enabled:active { transform: translateY(1px) }
+button:disabled { color: var(--muted); background: var(--track); border-color: var(--rule); cursor: not-allowed }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px }
+.heading { padding: 1rem 0 }
+small, .labels { display: block; font-size: .875rem; color: var(--muted); font-weight: 400; letter-spacing: normal }
+h2 small { display: inline-block; margin-left: .5rem }
+.grid { display: grid; grid-template-columns: 24% 1fr 19% 5rem; gap: 4%; align-items: center }
+.grid > * { min-width: 0; overflow-wrap: anywhere }
+.labels { padding: .5rem 0; border-bottom: 2px solid var(--ink) }
+.row { padding: .85rem 0; border-bottom: 1px solid var(--rule) }
+.row strong { font-size: 1.12rem }
+.row button, .labels > :last-child { justify-self: end }
+.row button { padding: .4rem .9rem }
+svg { display: block; width: 100%; height: 15px; margin-bottom: .35rem; fill: var(--track) }
+rect.on { fill: var(--accent) }
+line { stroke: var(--ink); stroke-width: 2 }
+#logs { margin-top: 2rem }
+pre, [role=status]:not(:empty) { font-variant-numeric: tabular-nums; background: var(--ink); color: var(--paper); padding: 1.2rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 22rem; overflow: auto; margin: 0 0 .75rem; font-size: .92rem; line-height: 1.75 }
+[role=alert]:not(:empty) { padding: .8rem 0; color: var(--rust); font-weight: 600; white-space: pre-wrap }
+dialog { width: min(95%, 32rem); padding: 1.6rem; color: inherit; background: var(--paper); border: 1px solid; border-radius: 10px }
+dialog::backdrop { background: var(--veil) }
+label { display: block; font-weight: 600; margin: 1rem 0 .25rem; min-width: 0 }
+form input:not([type=checkbox]) { width: 100%; display: block; font-family: var(--mono); font-weight: 400 }
+input[type=checkbox] { width: 1.25rem; height: 1.25rem; margin: 0 }
+form small { margin-top: .3rem }
+form .actions { justify-content: end; margin-top: 1.4rem }
+@media (max-width: 760px) {
+  nav { margin: 0; gap: .7rem }
+  time { width: 100%; font-size: .85rem }
+  .summary { padding: 1.5rem 0 }
+  .actions button { padding: .6rem; font-size: .9rem }
+  .labels { display: none }
+  .row { grid-template-columns: 1fr auto; gap: .55rem; border-top: 1px solid var(--rule); border-bottom: 0 }
+  .row button { grid-area: 1 / 2 }
+  .schedule, .quota { grid-column: 1/-1 }
+  .quota { font-size: .875rem }
+  .quota::before { content: 'Session / week  '; font-family: var(--font) }
+  .heading input { width: 43% }
+  h2 small { display: block; margin: .3rem 0 0 }
+}
+.path button { flex-shrink: 0 }

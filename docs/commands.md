@@ -4,6 +4,7 @@ Run `agent-warmup` in a terminal to open the interactive interface. The CLI work
 
 ```text
 agent-warmup                                 Open the terminal UI
+agent-warmup web                             Serve the local web panel and print its private link
 agent-warmup status [AGENT]                  Show the scheduler and every enabled agent, or one agent
 agent-warmup usage [AGENT]                   Read the usage of every enabled agent now, or one agent
 agent-warmup run [AGENT]                     Warm every enabled agent now, or one agent
@@ -20,7 +21,7 @@ agent-warmup version                         Print the version, commit, and buil
 agent-warmup completion bash|zsh|fish|powershell  Print a shell completion script
 ```
 
-`AGENT` is an agent ID, for example `claude` or `codex`. Without it, `status`, `usage`, `run`, and the scheduler's hidden `tick` command act on every enabled agent. To change the work hours or the weekly stop, use the terminal UI or edit `config.toml`.
+`AGENT` is an agent ID, for example `claude` or `codex`. Without it, `status`, `usage`, `run`, and the scheduler's hidden `tick` command act on every enabled agent. To change the work hours or the weekly stop, use the [web panel](web.md), the terminal UI or edit `config.toml`.
 
 The global flag `-v` (`--verbose`) logs debug details to stderr. Exit status 0 means success, 1 an error, and 2 a bad command line. When an arm script fails, `run` and the scheduler's hidden `tick` command print the agent and the script's status, for example `✗ kimi failed (status 7)`. Then they exit with 1.
 

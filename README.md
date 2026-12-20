@@ -4,6 +4,13 @@ Schedule a small request to your coding agent before you start work. On a fixed 
 
 **Each warmup uses real quota.** Only Claude Code starts enabled. You can also use Codex, Z.AI, Kimi, OpenCode Go, MiniMax and Antigravity. [Check your provider](docs/providers.md).
 
+## Contents
+
+- [Install](#install)
+- [Set your schedule](#set-your-schedule)
+- [Web panel](#web-panel)
+- [Help](#help)
+
 ## Install
 
 You need macOS or Linux and a supported CLI that you’ve signed in to. Claude Code also needs `tmux`.
@@ -41,6 +48,12 @@ Run `agent-warmup status` to check the schedule or `agent-warmup stop` to stop i
 ![Confirmation listing Claude and Codex, with Enter to run both or Esc to cancel](docs/screens/review.png)
 
 </details>
+
+## Web panel
+
+Run `agent-warmup web` and open the private link in your terminal. [Configure providers, check usage and filter logs](docs/web.md) from the same binary. Press **Ctrl+C** to close the panel. The scheduler keeps running.
+
+![Web panel showing work hours and usage for Claude and Codex](docs/screens/agent-web-schedule.png)
 
 ## Help
 

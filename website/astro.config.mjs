@@ -13,7 +13,7 @@ export default defineConfig({
       customCss: ['./src/styles.css'],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/d0whc3r/agent-warmup' }],
       sidebar: [
-        { label: 'Get started', items: ['install', 'terminal', 'providers'] },
+        { label: 'Get started', items: ['install', 'terminal', 'web', 'providers'] },
         { label: 'Run and configure', items: ['scheduling', 'configuration', 'commands', 'troubleshooting'] },
         { label: 'Contribute', items: ['architecture', 'development'] },
       ],

@@ -1,18 +1,8 @@
 /* Hallmark · theme: custom · idea: "Trace a warmup to its reset" · vibe: "a legible paper railway timetable" · light/grotesk-heavy/warm · ink and orange route on paper · Archivo and IBM Plex Mono */
 /* Critique: the simulator needs both time labels so the route remains clear without color. */
-@import '@fontsource-variable/archivo';
-@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import './timetable.css';
 
 :root {
-  --paper: #f7f5eb;
-  --ink: #172625;
-  --accent: #ff601c;
-  --rust: #a4350c;
-  --rule: #a6aca2;
-  --muted: #505d58;
-  --track: #d3d5ca;
-  --font: 'Archivo Variable', sans-serif;
-  --mono: 'IBM Plex Mono', monospace;
   --sl-font: var(--font);
   --sl-font-mono: var(--mono);
   --sl-color-accent-low: #512812;
