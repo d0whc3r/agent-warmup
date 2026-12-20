@@ -1,0 +1,103 @@
+/* Hallmark · theme: custom · light/grotesk-heavy/warm · hero: working timetable · orange interval on cream paper · Archivo and IBM Plex Mono */
+/* Critique: keep the time selector visible and the track legible at phone width. */
+.home {
+  margin: auto;
+  width: min(91%, 1240px);
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 var(--font);
+}
+.home * { box-sizing: border-box; }
+.home :is(a,select) { color: inherit; }
+.home :is(h1,h2,p) { margin: 0; }
+.home a:hover { color: var(--rust); }
+.home :is(header,nav,.brand,.boardhead,.caption,.times,footer) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.home header { padding-block: 1.3rem; border-bottom: 2px solid; }
+.home nav { gap: clamp(.85rem,3vw,2.4rem); }
+.home :is(header,footer) a { text-decoration: none; font-weight: 600; }
+.home .brand { gap: .55rem; font-size: 1.55rem; font-weight: 830; letter-spacing: -.04em; }
+.intro { display: grid; grid-template-columns: 1.55fr 1fr; gap: 3vw; align-items: end; padding-block: clamp(3rem,6vw,6rem); }
+.home h1 { font-size: clamp(3rem,7.15vw,6rem); font-weight: 815; letter-spacing: -.04em; line-height: .96; }
+.intro p { font-size: clamp(1.25rem,1.8vw,1.6rem); line-height: 1.28; max-width: 46ch; margin-bottom: 1.55rem; }
+.home .primary { display: inline-block; padding: .85rem 1.25rem; background: var(--accent); font-weight: 720; text-decoration: none; }
+.home .primary:hover { background: var(--ink); color: var(--paper); }
+.guide { margin-left: 1rem; font-weight: 600; }
+.board { border-block: 2px solid; }
+.boardhead { padding-block: .7rem; border-bottom: 1px solid var(--rule); }
+.boardhead h2 { font-size: 1.15rem; }
+.boardhead span,.caption { color: var(--muted); font-size: .95rem; }
+.times { padding-block: 1.3rem 2rem; }
+.times label,.arrival { font-weight: 550; }
+.picker { position: relative; }
+.picker svg { position: absolute; right: .5rem; top: 44%; pointer-events: none; }
+.picker select, .arrival output {
+  appearance: none;
+  background: none;
+  border: none;
+  font: 400 clamp(2.4rem,5vw,4.6rem)/1.15 var(--mono);
+  letter-spacing: -.04em;
+  display: block;
+  padding: 0;
+}
+.picker select { cursor: pointer; padding-right: 2.2rem; border-bottom: 3px solid var(--accent); }
+.picker select:hover { background: var(--track); }
+.arrival { text-align: right; }
+.track {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 1.35rem;
+  position: relative;
+  border-top: 10px solid var(--track);
+}
+.track span { position: relative; width: 0; display: flex; justify-content: center; padding-top: 1.8rem; font: .85rem var(--mono); }
+.track span::before { content: ''; position: absolute; top: 0; height: 1.15rem; border-left: 1px solid var(--rule); }
+.interval { position: absolute; z-index: 1; top: -10px; height: 10px; width: var(--span); left: var(--start); background: var(--accent); }
+.interval i { position: absolute; width: 26px; height: 26px; top: -8px; border: 6px solid var(--ink); background: var(--paper); border-radius: 50%; transform: translateX(-50%); }
+.interval i:last-child { left: 100%; background: var(--accent); }
+.caption { padding-block: 1.5rem; }
+@media (max-width: 920px) {
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .intro p { max-width: 46ch; }
+  .track small { display: none; }
+}
+@media (max-width: 600px) {
+  .home header,.home .caption,.home footer { align-items: flex-start; flex-direction: column; gap: .5rem; }
+  .home nav { width: 100%; }
+  .home h1 { font-size: 11.6vw; }
+  .intro { padding-block: 2.1rem; }
+  .intro p { font-size: 1.15rem; margin-bottom: 1rem; }
+  .home .primary { padding: .75rem; }
+  .guide { margin-left: .65rem; }
+  .boardhead span { font-size: .8rem; }
+  .boardhead h2 { font-size: 1rem; }
+  .track span { font-size: .69rem; }
+  .track { margin-inline: 1.05rem; }
+  .times { font-size: .9rem; }
+}
+.track small { font-size: inherit; }
+.home .plans, .home .manual {
+  padding-block: clamp(3rem, 6vw, 6rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  border-bottom: 2px solid;
+}
+.home :is(.plans,.manual) h2 { font-size: clamp(2.2rem,4vw,3.8rem); max-width: 16ch; letter-spacing: -.035em; line-height: 1.02; }
+.plans p { font-size: 1.2rem; margin-bottom: 1.2em; max-width: 55ch; }
+.plans a { font-weight: 650; }
+.manual a { display: block; padding-block: .9rem; font-size: 1.25rem; font-weight: 550; text-decoration: none; }
+.manual a + a { border-top: 1px solid var(--rule); }
+.manual a:first-child { padding-top: 0; }
+.manual a:last-child { padding-bottom: 0; }
+.manual a:hover { text-decoration: underline; }
+.home footer { padding-block: 2rem; }
+.home :is(a,select):active { color: var(--paper); background: var(--ink); }
+@media (max-width: 760px) {
+  .home .plans, .home .manual { grid-template-columns: minmax(0, 1fr); }
+}
+.picker select:disabled { cursor: not-allowed; color: var(--muted); background: var(--track); border-color: var(--rule); }

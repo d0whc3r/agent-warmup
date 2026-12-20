@@ -8,6 +8,7 @@ You need Go, at the version in `go.mod`, and `make`. `tools/go.mod` pins the lin
 - [Checks](#checks)
 - [Releases](#releases)
 - [Dev tools](#dev-tools)
+- [Documentation site](#documentation-site)
 
 ## Build and run
 
@@ -94,3 +95,9 @@ CI reads the golangci-lint version from `tools/go.mod`, so the local and CI vers
 GoReleaser is not a Go tool dependency, because its module graph is very large. Install the binary from [goreleaser.com](https://goreleaser.com/install/) to run `make snapshot`. CI pins its version in `GORELEASER_VERSION` in `ci.yml` and `release.yml`.
 
 The agent skills for this repository are in `.agents/skills/`, and `.claude/skills/` links to them. `go-dev` holds the Go conventions, and `bubbletea-v2` holds the terminal UI conventions.
+
+## Documentation site
+
+Use Node.js 24 and npm. From `website/`, run `npm ci`, then `npm run dev`. Open the local URL with the `/agent-warmup/` prefix. Edit the landing page in `website/src/pages/index.astro` and the guides in `docs/`. Restart the dev server after changing a guide. The build converts the GitHub Markdown headings and links for Starlight.
+
+Run `npm run build` and `npm run preview` to test the static site and search index. To publish, select **GitHub Actions** as the source in **Settings → Pages**. The Documentation workflow builds pull requests and deploys changes to the site or guides on `main`. You can also run the workflow manually on `main`.

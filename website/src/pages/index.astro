@@ -1,0 +1,98 @@
+---
+import '../styles.css'
+import '../landing.css'
+const base = import.meta.env.BASE_URL
+const starts = [6, 7, 8, 9, 10, 11]
+const clock = (hour: number) => String(hour).padStart(2, '0') + ':00'
+const start = 8
+const duration = 5
+const first = starts[0] - 1
+const span = starts.at(-1)! + duration + 1 - first
+const hours = Array.from({length: span + 1}, (_, i) => first + i)
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>agent-warmup | Schedule your coding agents</title>
+    <meta name="description" content="Schedule a warmup for your coding CLI on macOS or Linux. Explore a five-hour window and set your working hours." />
+    <link rel="icon" href={base + 'mark.svg'} />
+  </head>
+  <body class="home">
+    <header>
+      <a class="brand" href={base}><img width="42" height="28" src={base + 'mark.svg'} alt="" />agent-warmup</a>
+      <nav aria-label="Main"><a href={base + 'install/'}>Docs</a><a href={base + 'providers/'}>Providers</a><a href="https://github.com/d0whc3r/agent-warmup">GitHub</a></nav>
+    </header>
+    <main>
+      <section class="intro">
+        <h1>Start the clock<br />before work.</h1>
+        <div>
+          <p>Schedule a small request to start your coding agent’s usage window.</p>
+          <a class="primary" href={base + 'install/'}>Install agent-warmup</a>
+          <a class="guide" href={base + 'scheduling/'}>How it works</a>
+        </div>
+      </section>
+      <section class="board" aria-labelledby="example" data-hours={duration}>
+        <div class="boardhead">
+          <h2 id="example">Five-hour window</h2>
+          <span>Interactive example</span>
+        </div>
+        <div class="times">
+          <div>
+            <label for="start">Warmup</label>
+            <div class="picker">
+              <select id="start" disabled>
+                {starts.map(hour => <option value={hour} selected={hour === start}>{clock(hour)}</option>)}
+              </select>
+              <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="m2 2 8 8 8-8" stroke="currentColor" fill="none" stroke-width="3"/></svg>
+            </div>
+          </div>
+          <div class="arrival">Estimated reset<output for="start" aria-live="polite">{clock(start+duration)}</output></div>
+        </div>
+        <div class="track" aria-hidden="true" style={`--start:${(start-first)/span*100}%;--span:${duration/span*100}%`}>
+          <div class="interval"><i></i><i></i></div>
+          {hours.map(hour => <span data-hour={hour}>{clock(hour).slice(0,2)}<small>:00</small></span>)}
+        </div>
+        <div class="caption"><p>Change the warmup time to see when a fixed window could reset.</p><strong>Simulation only. No quota used.</strong></div>
+      </section>
+      <section class="plans">
+        <h2>Does your plan reset on a clock?</h2>
+        <div>
+          <p>On a fixed plan, a successful warmup can start a window before your first task. On a rolling plan, it checks availability without moving a fixed reset.</p>
+          <p><strong>Real warmups spend quota.</strong> The scheduler checks every 15 minutes during work hours and skips active windows. Set a weekly limit for agents with usage data.</p>
+          <a href={base + 'providers/'}>Check how your provider reports usage</a>
+        </div>
+      </section>
+      <section class="manual">
+        <h2>Field guide</h2>
+        <div>
+          <a href={base + 'install/'}>Install on macOS or Linux</a>
+          <a href={base + 'terminal/'}>Choose agents in the terminal</a>
+          <a href={base + 'configuration/'}>Set hours and weekly limits</a>
+          <a href={base + 'commands/'}>Look up a command</a>
+          <a href={base + 'troubleshooting/'}>Find out why a warmup skipped</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href={base}><img width="42" height="28" src={base+'mark.svg'} alt="" />agent-warmup</a>
+      <nav aria-label="Project"><a href={base+'development/'}>Contribute</a><a href={base+'architecture/'}>Architecture</a><a href="https://github.com/d0whc3r/agent-warmup/blob/main/LICENSE">MIT license</a></nav>
+    </footer>
+    <script>
+      const picker = document.querySelector('#start') as HTMLSelectElement
+      const board = document.querySelector<HTMLElement>('.board')!
+      const track = board.querySelector<HTMLElement>('.track')!
+      const ticks = track.querySelectorAll('span')
+      function syncWindow() {
+        const hour = Number(picker.value)
+        const reset = hour + Number(board.dataset.hours)
+        board.querySelector('output')!.value = String(reset).padStart(2, '0') + ':00'
+        track.style.setProperty('--start', (hour - Number(ticks[0].dataset.hour)) / (ticks.length - 1) * 100 + '%')
+      }
+      picker.disabled = false
+      picker.addEventListener('change', syncWindow)
+      window.addEventListener('pageshow', syncWindow)
+    </script>
+  </body>
+</html>
