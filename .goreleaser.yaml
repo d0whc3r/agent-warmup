@@ -7,7 +7,8 @@ project_name: agent-warmup
 builds:
   - id: agent-warmup
     main: ./cmd/agent-warmup
-    binary: agent-warmup
+    binary: agent-warmup-{{ .Os }}-{{ .Arch }}
+    no_unique_dist_dir: true
     env:
       - CGO_ENABLED=0
     goos: [darwin, linux]
@@ -22,7 +23,7 @@ builds:
 # install.sh and `agent-warmup upgrade` download these exact names.
 archives:
   - formats: [binary]
-    name_template: agent-warmup-{{ .Os }}-{{ .Arch }}
+    name_template: "{{ .Binary }}"
 
 checksum:
   name_template: checksums.txt
@@ -31,6 +32,3 @@ checksum:
 # release-please writes CHANGELOG.md and the release notes.
 changelog:
   disable: true
-
-release:
-  mode: keep-existing

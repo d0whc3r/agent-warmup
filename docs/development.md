@@ -60,8 +60,9 @@ A separate workflow checks the pull request title.
 Releases are automatic. [release-please](https://github.com/googleapis/release-please) and [GoReleaser](https://goreleaser.com) run in `.github/workflows/release.yml` on every push to `main`.
 
 1. release-please reads the Conventional Commits since the last tag and keeps a release pull request open. The pull request updates `CHANGELOG.md` and `.release-please-manifest.json`.
-2. When you merge the release pull request, release-please tags `vX.Y.Z` and creates the GitHub release.
-3. GoReleaser then builds the four binaries and uploads them with `checksums.txt` to that release.
+2. When you merge the release pull request, release-please tags `vX.Y.Z` and creates a draft release.
+3. GoReleaser builds the four binaries and `checksums.txt`. The workflow attests the files, checks the manifest and uploads them to the draft.
+4. The workflow publishes the release as latest only after GitHub reports matching SHA-256 digests for all five files. If a step fails, the previous release remains available to `upgrade`. Fix the failure and rerun the failed job.
 
 | Commit type | Version change |
 | --- | --- |

@@ -3,6 +3,8 @@
   "packages": {
     ".": {
       "release-type": "go",
+      "draft": true,
+      "force-tag-creation": true,
       "package-name": "agent-warmup",
       "include-component-in-tag": false,
       "changelog-path": "CHANGELOG.md"
