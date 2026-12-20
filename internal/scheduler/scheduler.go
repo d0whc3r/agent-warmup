@@ -96,7 +96,7 @@ func privateDirs(p paths.Paths) error {
 		if err := os.MkdirAll(dir, atomicfile.DirMode); err != nil {
 			return fmt.Errorf("create %s: %w", dir, err)
 		}
-		if err := os.Chmod(dir, atomicfile.DirMode); err != nil {
+		if err := os.Chmod(dir, atomicfile.DirMode); err != nil { //nolint:gosec // the owner needs directory traversal
 			return fmt.Errorf("chmod %s: %w", dir, err)
 		}
 	}

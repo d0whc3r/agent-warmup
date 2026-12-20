@@ -8,20 +8,16 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
-	"path/filepath"
 	"regexp"
 	"strings"
 
+	"github.com/d0whc3r/agent-warmup/internal/atomicfile"
 	"github.com/d0whc3r/agent-warmup/internal/domain"
 	"github.com/d0whc3r/agent-warmup/internal/paths"
 	"github.com/d0whc3r/agent-warmup/internal/sysexec"
 )
 
-const (
-	plistMode       = 0o644
-	launchAgentsDir = 0o755
-	minutesPerHour  = 60
-)
+const minutesPerHour = 60
 
 var (
 	runningRE  = regexp.MustCompile(`state = running`)
@@ -101,14 +97,8 @@ func esc(s string) string {
 }
 
 func applyLaunchd(ctx context.Context, p paths.Paths, cfg domain.Config, exe string) error {
-	if err := os.MkdirAll(filepath.Dir(p.Plist), launchAgentsDir); err != nil {
-		return fmt.Errorf("create %s: %w", filepath.Dir(p.Plist), err)
-	}
-	if err := os.WriteFile(p.Plist, []byte(plist(p, cfg, exe)), plistMode); err != nil {
-		return fmt.Errorf("write %s: %w", p.Plist, err)
-	}
-	if err := os.Chmod(p.Plist, plistMode); err != nil {
-		return fmt.Errorf("chmod %s: %w", p.Plist, err)
+	if err := atomicfile.Write(p.Plist, []byte(plist(p, cfg, exe))); err != nil {
+		return fmt.Errorf("write launch agent: %w", err)
 	}
 
 	if err := bootout(ctx); err != nil {
